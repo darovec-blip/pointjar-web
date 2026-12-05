@@ -747,6 +747,8 @@ var pekny=kod.length===8?kod.slice(0,4)+'-'+kod.slice(4):kod;
 document.querySelectorAll('[data-kod]').forEach(function(e){e.textContent=pekny||'—'});
 if(!kod){document.querySelectorAll('.bez-kodu').forEach(function(e){e.hidden=false});document.querySelectorAll('[data-otvorit],[data-kopirovat]').forEach(function(e){e.hidden=true});return;}
 var deep='pointjar://pripojit?kod='+kod;
+// kód aj cez inštaláciu z Play: appka si ho po prvom spustení prečíta z referrera (lib/instalacia.ts)
+if(kod.length===6||kod.length===8){var play='https://play.google.com/store/apps/details?id=com.pointjar.app&referrer='+encodeURIComponent('utm_source=pozvanka&utm_campaign=pripojit&kod='+kod);document.querySelectorAll('[data-play]').forEach(function(a){a.href=play});}
 document.querySelectorAll('[data-otvorit]').forEach(function(a){a.href=deep});
 document.querySelectorAll('[data-kopirovat]').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(pekny).then(function(){b.textContent=b.dataset.hotovo})})});
 var ua=navigator.userAgent||'';if(/iPhone|iPad|iPod|Android/i.test(ua)){setTimeout(function(){location.href=deep},400);}})();</script></body>
